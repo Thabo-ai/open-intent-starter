@@ -18,9 +18,9 @@ approve their own refund.
 | **Constitution** | The law in English, hard to amend | `sdk/CONSTITUTION.md` — principles everything else derives legitimacy from |
 | **Policy** | The bill in English | `sdk/policies/*.policy.md` — human intent, debated in issues, not yet binding |
 | **Studio** | Congress and its drafting office | `sdk/studios/*/SKILL.md` — codified agent skills that turn policy into contract/manifest changes. The studio proposes; the operator signs |
-| **Contract** | The statute, enforcement codified | `sdk/contracts/*.contract.json` — the checkable shape: fields, ranges, guardrails |
+| **Contract** | The statute, enforcement codified | `sdk/contracts/*.contract.json` — precise, checkable, versioned; conformance tests are the courts that decide disputed cases |
 | **Contract schema** | The rules for what counts as a statute | `sdk/schema/contract.schema.json` — the meta-contract; unknown keys refused |
-| **Manifest** | Regulation | `sdk/manifests/*.manifest.json` — a contract filled in with chosen values ($50 here, $200 there) |
+| **Manifest** | Regulation | `sdk/manifests/*.manifest.json` — agency-level values, thresholds and limits set under a statute without amending it ($50 here, $200 there) |
 | **Execution engine** | Society — the consequence of government | `engine/` — daily life actually behaving according to the law, fail-closed |
 | **Receipt** | The public record | Stamped JSON-lines evidence: what happened, under which contract and manifest versions |
 | **Agent harness** | Public utilities | `agent-dev/` — roads and water the constitution's owner must maintain, or nothing functions |
@@ -33,6 +33,26 @@ in our favor: society can ignore a law; the engine can't.
 Contracts are nouns, studios are verbs, policies are the sentences,
 manifests are the chosen values, execution is the system speaking them,
 and receipts are the proof it said what it was told.
+
+Differently configured studios are committees, each with its own
+procedure and jurisdiction — a judgment committee, a storage committee,
+all under one constitution. The studio proposes; the operator signs the
+law. And the franchise may not stop there: in time, agents may earn a
+scoped, auditable vote — manifest values first, then contract amendments
+in their committee, never the constitution. Receipts make every vote
+accountable, recall is built in because a manifest can always be rolled
+back, and fail-closed means an agent congress literally cannot enact
+what the constitution forbids. That is a different risk proposition than
+agents with root access and good intentions.
+
+**Studios adjust both manifests and contracts — and know which room
+they're in.** Most real requests are manifest tuning ("raise the
+threshold") inside the contract's legal ranges: validated, classified,
+fast. When a request hits a contract wall — `self_approval` is
+`const: false`, no manifest value can turn it on — the manifest studio
+refuses and escalates to the contract studio, with the heavier amendment
+process and the operator's signing pen. That knowing is most of the
+value.
 
 ## Bootstrap in one command
 

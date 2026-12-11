@@ -36,6 +36,15 @@ Applied to manifests:
    conformance tests, and report what changed. Receipts from now on
    stamp the new manifest version — that is the audit trail.
 
+## Which room you are in
+
+Studios adjust both manifests and contracts. This room tunes values
+inside the contract's legal ranges — validated, classified, fast. When
+a request hits a contract wall (a `const` guardrail, a bound, a missing
+field), refuse here and escalate to the contract studio, with the
+heavier amendment process and the operator's signing pen. Never do a
+heavier change through this lighter room.
+
 ## Hard refusals
 
 - A manifest value outside contract bounds.
