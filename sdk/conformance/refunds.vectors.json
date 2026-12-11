@@ -1,0 +1,85 @@
+{
+  "contract_id": "refunds",
+  "contract_version": "1.0.0",
+  "manifest_id": "refunds-default",
+  "note": "Vectors test the contract, never a particular implementation. Any engine that passes these is compatible, whoever wrote it.",
+  "vectors": [
+    {
+      "expect": "approved_auto",
+      "name": "small refund is automatic",
+      "request": {
+        "amount_usd": 25,
+        "requester": "ada"
+      }
+    },
+    {
+      "expect": "approved_auto",
+      "name": "just under threshold is automatic",
+      "request": {
+        "amount_usd": 49.99,
+        "requester": "ada"
+      }
+    },
+    {
+      "expect": "approval_required",
+      "name": "at threshold needs a human",
+      "request": {
+        "amount_usd": 50,
+        "requester": "ada"
+      }
+    },
+    {
+      "expect": "approval_required",
+      "name": "large refund without approver waits",
+      "request": {
+        "amount_usd": 120,
+        "requester": "ada"
+      }
+    },
+    {
+      "expect": "approved_human",
+      "name": "manager approves someone else",
+      "request": {
+        "amount_usd": 120,
+        "approver": "sam",
+        "approver_role": "manager",
+        "requester": "ada"
+      }
+    },
+    {
+      "expect": "refused",
+      "name": "nobody approves their own refund",
+      "request": {
+        "amount_usd": 120,
+        "approver": "ada",
+        "approver_role": "manager",
+        "requester": "ada"
+      }
+    },
+    {
+      "expect": "refused",
+      "name": "wrong role cannot approve",
+      "request": {
+        "amount_usd": 120,
+        "approver": "sam",
+        "approver_role": "cashier",
+        "requester": "ada"
+      }
+    },
+    {
+      "expect": "refused",
+      "name": "negative amount is refused, fail-closed",
+      "request": {
+        "amount_usd": -5,
+        "requester": "ada"
+      }
+    },
+    {
+      "expect": "refused",
+      "name": "missing requester is refused, fail-closed",
+      "request": {
+        "amount_usd": 10
+      }
+    }
+  ]
+}

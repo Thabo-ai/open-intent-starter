@@ -1,0 +1,48 @@
+{
+  "conformance": [
+    "sdk/conformance/refunds.vectors.json"
+  ],
+  "guardrails": {
+    "fail_closed": true,
+    "loosening_requires_operator": true,
+    "receipts_required": true,
+    "separation_of_duties": true
+  },
+  "id": "refunds",
+  "parameters": {
+    "approver_role": {
+      "description": "Role a human approver must hold for refunds at or over the threshold.",
+      "enum": [
+        "manager",
+        "admin"
+      ],
+      "required": true,
+      "type": "string"
+    },
+    "auto_approve_threshold_usd": {
+      "description": "Refunds strictly under this amount are approved automatically; at or over, a human approver is required.",
+      "maximum": 1000,
+      "minimum": 0,
+      "required": true,
+      "type": "number"
+    },
+    "self_approval": {
+      "const": false,
+      "description": "Whether a requester may approve their own refund. The contract fixes this to false; no manifest may loosen it.",
+      "required": true,
+      "type": "boolean"
+    }
+  },
+  "policy": {
+    "source": "sdk/policies/refunds.policy.md",
+    "statement": "Refunds under $50 are automatic. Anything $50 and over needs a human to approve, and nobody can approve their own refund."
+  },
+  "provenance": {
+    "authored_by": "operator (policy), contract studio (codification)",
+    "issue": "issues/0001-refunds.md",
+    "studio": "sdk/studios/contract-studio/SKILL.md"
+  },
+  "schema_version": "1.0.0",
+  "title": "Refund approval",
+  "version": "1.0.0"
+}

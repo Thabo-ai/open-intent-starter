@@ -1,0 +1,14 @@
+{
+  "contract_id": "template",
+  "contract_version": "0.1.0",
+  "id": "template-default",
+  "provenance": {
+    "authored_by": "REPLACE",
+    "issue": "issues/REPLACE-decision-record.md",
+    "studio": "sdk/studios/manifest-studio/SKILL.md"
+  },
+  "values": {
+    "example_limit": 10
+  },
+  "version": "0.1.0"
+}

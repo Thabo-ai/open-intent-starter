@@ -1,0 +1,32 @@
+{
+  "conformance": [
+    "sdk/conformance/template.vectors.json"
+  ],
+  "guardrails": {
+    "fail_closed": true,
+    "loosening_requires_operator": true,
+    "receipts_required": true
+  },
+  "id": "template",
+  "parameters": {
+    "example_limit": {
+      "description": "REPLACE: one parameter a manifest will fill in, with legal bounds. Delete or rename freely \u2014 but only through the contract studio.",
+      "maximum": 100,
+      "minimum": 0,
+      "required": true,
+      "type": "number"
+    }
+  },
+  "policy": {
+    "source": "sdk/policies/template.policy.md",
+    "statement": "REPLACE: quote the human intent in English, exactly as stated."
+  },
+  "provenance": {
+    "authored_by": "REPLACE",
+    "issue": "issues/REPLACE-decision-record.md",
+    "studio": "sdk/studios/contract-studio/SKILL.md"
+  },
+  "schema_version": "1.0.0",
+  "title": "REPLACE: what this contract governs",
+  "version": "0.1.0"
+}

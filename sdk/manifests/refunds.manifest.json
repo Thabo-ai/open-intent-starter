@@ -1,0 +1,16 @@
+{
+  "contract_id": "refunds",
+  "contract_version": "1.0.0",
+  "id": "refunds-default",
+  "provenance": {
+    "authored_by": "operator",
+    "issue": "issues/0001-refunds.md",
+    "studio": "sdk/studios/manifest-studio/SKILL.md"
+  },
+  "values": {
+    "approver_role": "manager",
+    "auto_approve_threshold_usd": 50,
+    "self_approval": false
+  },
+  "version": "1.0.0"
+}

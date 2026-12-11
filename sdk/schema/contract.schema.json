@@ -1,0 +1,157 @@
+{
+  "$id": "contract.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Version 1.0.0. Contracts are structured data, never freehand. Unknown keys are refused (additionalProperties: false throughout). This schema changes rarely and deliberately, through the same studio-and-issue process as any contract, because everything downstream binds to it.",
+  "properties": {
+    "conformance": {
+      "description": "Paths to conformance vector files that prove this contract.",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "guardrails": {
+      "additionalProperties": false,
+      "properties": {
+        "fail_closed": {
+          "type": "boolean"
+        },
+        "loosening_requires_operator": {
+          "type": "boolean"
+        },
+        "receipts_required": {
+          "type": "boolean"
+        },
+        "separation_of_duties": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "fail_closed",
+        "loosening_requires_operator"
+      ],
+      "type": "object"
+    },
+    "id": {
+      "description": "Stable word id, never reused for a different contract.",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "type": "string"
+    },
+    "parameters": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "properties": {
+          "const": {
+            "description": "If present, the manifest value must equal this exactly. How a contract makes a guardrail non-negotiable at the manifest level."
+          },
+          "description": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "enum": {
+            "minItems": 1,
+            "type": "array"
+          },
+          "maximum": {
+            "type": "number"
+          },
+          "minimum": {
+            "type": "number"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "type": {
+            "enum": [
+              "number",
+              "integer",
+              "string",
+              "boolean"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "required",
+          "description"
+        ],
+        "type": "object"
+      },
+      "description": "The checkable shape a manifest fills in. Each parameter declares its type, whether it is required, and its legal bounds.",
+      "type": "object"
+    },
+    "policy": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "description": "Path to the policy document (the bill), e.g. sdk/policies/refunds.policy.md",
+          "minLength": 1,
+          "type": "string"
+        },
+        "statement": {
+          "description": "The human intent in English, quoted. The contract is where it now lives; this is its birth certificate.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "statement",
+        "source"
+      ],
+      "type": "object"
+    },
+    "provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "authored_by": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "issue": {
+          "description": "The issue / decision record where this was argued.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "studio": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "issue",
+        "authored_by"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "description": "Version of this schema the contract is written against.",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string"
+    },
+    "title": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "version": {
+      "description": "Semver. Bumped in the same change as any contract change.",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "schema_version",
+    "title",
+    "policy",
+    "parameters",
+    "guardrails",
+    "provenance",
+    "conformance"
+  ],
+  "title": "Contract schema \u2014 the meta-contract every contract must satisfy",
+  "type": "object"
+}
