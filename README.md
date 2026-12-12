@@ -112,6 +112,36 @@ issues/                      decision-record template
 docs/                        glossary
 ```
 
+## Reference engine vs. your implementation
+
+`engine/` is the **reference realization**: a small, runnable app that
+proves the contracts can be executed and must pass the conformance
+vectors in `sdk/conformance/`. It is an example, not the product.
+
+A proprietary implementation does **not** live in this repository, and
+this repository never points into private code. Instead, the private
+implementation repo depends on this one — as a git submodule pinned to
+a tag, or as a versioned package — and proves itself against the same
+conformance tests:
+
+```text
+open-intent-starter (public)          your-app (private)
+  sdk/  constitution, policies,  <--    vendors/pins the SDK
+        contracts, schema,              implements the engine
+        manifests, studios              against the contracts
+  engine/  reference realization        must pass sdk/conformance/
+  tests/   conformance + scenarios
+```
+
+Fork this repo to start a new open project; depend on it to build a
+closed one. Either way, the contract is the interface and the receipts
+are the proof.
+
+## License
+
+MIT — see [`LICENSE`](LICENSE). Use it, fork it, build closed
+realizations on it; keep the copyright notice.
+
 ## Rules that keep this honest
 
 - Policies are free English; contracts are structured data; the schema
