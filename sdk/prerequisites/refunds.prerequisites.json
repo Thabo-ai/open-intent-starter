@@ -30,7 +30,7 @@
     }
   ],
   "provenance": {
-    "authored_by": "agent (proposal, operator signature pending)",
+    "authored_by": "agent (signed via MR !1, 2026-12-23)",
     "issue": "issues/0002-prerequisites.md",
     "studio": "sdk/studios/contract-studio/SKILL.md"
   }

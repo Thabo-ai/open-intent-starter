@@ -4,14 +4,14 @@
 become contracts. The landing change cites this file. A decision that
 never reaches an issue does not exist.*
 
-- **Status:** proposed
+- **Status:** decided
 - **Layer:** constitution → schema → contract → manifest → engine
 - **Classification:** tightening (adds an obligation to declare inputs;
   weakens no existing guarantee). Impact: every adopting project and
   every agent instantiation. Reversibility: constitution amendment.
   Affected guarantees: none weakened; Principle 3 ratings gain a new
   surface (see Consequences)
-- **Operator decision:** pending
+- **Operator decision:** signed (2026-12-23, verbal merge instruction for MR !1)
 - **Discussion:** the project issue tracker, issue #1 — converge there; this file is the decision record the landing change cites
 
 ## Intent, in English

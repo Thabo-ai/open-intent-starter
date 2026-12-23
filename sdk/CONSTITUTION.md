@@ -114,9 +114,9 @@ silently reworded.
 
 - Initial constitution, adapted as a generic starter. Awaiting the
   adopting operator's wording.
-- Principle 15 (prerequisites / preflight) and vocabulary proposed in
-  `issues/0002-prerequisites.md`, discussed in the project's issue
-  tracker. **Status: pending operator signature** — this amendment
-  takes effect only when the operator signs the reviewed change that
-  carries it. Until then it binds as tightening only and confers no
-  permissions.
+- 2026-12-23 — Principle 15 (prerequisites / preflight) and vocabulary
+  added. Reason: first external instantiation of this starter showed
+  the method governed outputs but gave agents no slot to declare
+  inputs, so competent agents invented assumptions. Proposed in
+  `issues/0002-prerequisites.md`, discussed in issue #1, signed by the
+  operator's merge instruction for MR !1.
