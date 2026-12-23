@@ -1,10 +1,15 @@
 #!/bin/sh
-# One command: validate the law, prove it, watch society behave.
+# One command: validate the law, confirm the starting point, prove it, watch society behave.
 set -e
 cd "$(dirname "$0")"
 
 echo "== Validating contracts against the schema, manifests against contracts =="
 python3 -m engine validate
+
+echo
+echo
+echo "== Preflight: declared prerequisites (Principle 15) =="
+python3 -m engine preflight
 
 echo
 echo "== Conformance tests =="

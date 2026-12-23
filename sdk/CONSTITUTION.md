@@ -22,6 +22,12 @@ Used in exactly these senses, everywhere:
   contract and manifest versions. The public record.
 - **Agent harness** — the entry point, skills, and lessons the
   constitution's owner maintains. Public utilities.
+- **Prerequisite** — a declared input the intent consumes but does not
+  produce: hardware, artifacts, data, knowledge, environment, access,
+  human acts. Machine-first data under
+  `sdk/schema/prerequisites.schema.json`.
+- **Preflight** — the check that verifies declared prerequisites
+  before a phase begins, fail-closed, with a receipt.
 
 ## Principles
 
@@ -83,6 +89,20 @@ Used in exactly these senses, everywhere:
 14. **Converge in issues.** Design decisions are argued in issues —
     human-to-agent and agent-to-agent — before they become contracts.
     The issue carries the reasoning; the landing change cites it.
+15. **Declare the starting point.** No intent is self-contained. Every
+    project states what it assumes the world provides — hardware,
+    artifacts, data, knowledge, environment, access, human acts — who
+    provides each, and how its presence is verified. An undeclared
+    assumption is a defect in the intent, not a detail for the agent
+    to improvise. A missing prerequisite blocks the phase that needs
+    it; the agent reports the gap and stops, rather than inventing a
+    substitute. Changing a prerequisite is a change, classified by
+    impact like any other (principle 4). The declaration is data for
+    agents and engines; humans author it in intent through a studio
+    and read the preflight report (principle 8). Preflight proves the
+    declared inputs are present; it never proves everything was
+    declared — completeness is Taped, and promises say so
+    (principle 3).
 
 ## How this document changes
 
@@ -94,3 +114,9 @@ silently reworded.
 
 - Initial constitution, adapted as a generic starter. Awaiting the
   adopting operator's wording.
+- Principle 15 (prerequisites / preflight) and vocabulary proposed in
+  `issues/0002-prerequisites.md`, discussed in the project's issue
+  tracker. **Status: pending operator signature** — this amendment
+  takes effect only when the operator signs the reviewed change that
+  carries it. Until then it binds as tightening only and confers no
+  permissions.

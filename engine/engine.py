@@ -171,6 +171,10 @@ def validate_all():
             errors.append(f"{path.name}: no valid contract {manifest.get('contract_id')!r}")
         else:
             errors += [f"{path.name}: {e}" for e in validate_manifest(manifest, contract)]
+    for path in sorted((SDK / "prerequisites").glob("*.prerequisites.json")):
+        declaration = load_json(path)
+        checked.append(f"prerequisites {declaration.get('id')}@{declaration.get('version')}")
+        errors += [f"{path.name}: {e}" for e in validate_prerequisites(declaration)]
     return checked, errors
 
 
@@ -222,3 +226,110 @@ def record_receipt(receipt, path=None):
     with open(path, "a") as fh:
         fh.write(json.dumps(receipt) + "\n")
     return path
+
+
+# ------------------------------------------------------------- prerequisites
+# Principle 15: declare the starting point. A prerequisites declaration is
+# data (schema-validated, diffable); preflight is code that verifies the
+# declared inputs before a phase begins and fails closed. Completeness of
+# the list is Taped forever — no engine can prove everything was declared.
+# Format and refusal are Locked: schema plus tests.
+
+def load_prerequisites_schema():
+    return load_json(SDK / "schema" / "prerequisites.schema.json")
+
+
+def validate_prerequisites(declaration):
+    """Schema violations plus the rules the schema subset cannot state:
+    unique ids, artifacts pinned by source and hash, access by reference."""
+    errors = validate_against_schema(declaration, load_prerequisites_schema())
+    seen = set()
+    for entry in declaration.get("prerequisites", []):
+        if not isinstance(entry, dict):
+            continue
+        entry_id = entry.get("id")
+        if entry_id in seen:
+            errors.append(f"prerequisites.{entry_id}: duplicate id refused")
+        seen.add(entry_id)
+        verification = entry.get("verification", {})
+        if entry.get("category") == "artifact":
+            if verification.get("kind") != "file":
+                errors.append(f"prerequisites.{entry_id}: artifacts verify by file")
+            if not verification.get("source") or not verification.get("sha256"):
+                errors.append(
+                    f"prerequisites.{entry_id}: artifacts are pinned by source and sha256, never 'the latest'"
+                )
+        if verification.get("kind") in ("command", "file", "env") and not verification.get("target"):
+            errors.append(f"prerequisites.{entry_id}: verification kind {verification.get('kind')} needs a target")
+    return errors
+
+
+def load_prerequisites(declaration_id):
+    for path in sorted((SDK / "prerequisites").glob("*.prerequisites.json")):
+        declaration = load_json(path)
+        if declaration.get("id") == declaration_id:
+            errors = validate_prerequisites(declaration)
+            if errors:
+                raise Refused(f"prerequisites {declaration_id!r} refused: " + "; ".join(errors))
+            return declaration
+    raise Refused(f"no prerequisites declaration with id {declaration_id!r}")
+
+
+def check_prerequisite(entry, root=None, env=None, attestations=()):
+    """Verify one declared input. Returns (status, detail) where status is
+    'present' or 'missing'. Never invents a substitute; never reads a
+    secret's value (env checks presence only)."""
+    import hashlib
+    import os
+    import shutil
+
+    root = Path(root) if root else ROOT
+    env = os.environ if env is None else env
+    verification = entry["verification"]
+    kind, target = verification["kind"], verification.get("target")
+    if kind == "command":
+        found = shutil.which(target)
+        return ("present", found) if found else ("missing", f"command {target!r} not on PATH")
+    if kind == "file":
+        path = root / target
+        if not path.is_file():
+            return "missing", f"file {target!r} not present"
+        expected = verification.get("sha256")
+        if expected:
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            if digest != expected:
+                return "missing", f"file {target!r} hash mismatch (declared {expected[:12]}…, found {digest[:12]}…)"
+            return "present", f"{target} sha256 verified"
+        return "present", target
+    if kind == "env":
+        return ("present", f"{target} is set") if env.get(target) else ("missing", f"environment variable {target} not set (reference only; value never read)")
+    if kind == "attestation":
+        if entry["id"] in attestations:
+            return "present", "operator attested"
+        return "missing", "operator attestation required — the agent cannot attest its own prerequisites"
+    return "missing", f"unknown verification kind {kind!r} refused"
+
+
+def preflight(declaration, root=None, env=None, attestations=()):
+    """Check every declared prerequisite. Returns a receipt-shaped report;
+    'blocked' names each missing input, who provides it, and what it gates."""
+    results, blocked = [], []
+    for entry in declaration["prerequisites"]:
+        status, detail = check_prerequisite(entry, root=root, env=env, attestations=attestations)
+        results.append({"id": entry["id"], "category": entry["category"], "status": status, "detail": detail})
+        if status != "present":
+            blocked.append({
+                "id": entry["id"], "category": entry["category"],
+                "description": entry["description"], "provider": entry["provider"],
+                "blocks": entry["blocks"], "substitute": entry["substitute"], "detail": detail,
+            })
+    return {
+        "receipt": "preflight",
+        "at": datetime.now(timezone.utc).isoformat(),
+        "declaration": f"{declaration['id']}@{declaration['version']}",
+        "project": declaration["project"],
+        "decision": "blocked" if blocked else "clear",
+        "results": results,
+        "blocked": blocked,
+        "completeness": "Taped — preflight proves declared inputs, never that everything was declared (Principle 3)",
+    }

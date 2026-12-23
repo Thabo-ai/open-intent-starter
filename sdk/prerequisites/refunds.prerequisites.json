@@ -1,0 +1,37 @@
+{
+  "id": "refunds",
+  "version": "1.0.0",
+  "schema_version": "1.0.0",
+  "project": "refunds",
+  "prerequisites": [
+    {
+      "id": "python3-runtime",
+      "category": "environment",
+      "description": "Python 3 interpreter (standard library only) to run the reference engine and tests.",
+      "provider": "operator",
+      "verification": {
+        "kind": "command",
+        "target": "python3"
+      },
+      "blocks": "bootstrap",
+      "substitute": "allowed-with-issue"
+    },
+    {
+      "id": "constitution-present",
+      "category": "knowledge",
+      "description": "The constitution this project derives legitimacy from, present in the repo.",
+      "provider": "agent",
+      "verification": {
+        "kind": "file",
+        "target": "sdk/CONSTITUTION.md"
+      },
+      "blocks": "bootstrap",
+      "substitute": "none"
+    }
+  ],
+  "provenance": {
+    "authored_by": "agent (proposal, operator signature pending)",
+    "issue": "issues/0002-prerequisites.md",
+    "studio": "sdk/studios/contract-studio/SKILL.md"
+  }
+}

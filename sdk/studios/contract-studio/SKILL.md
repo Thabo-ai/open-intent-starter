@@ -15,7 +15,11 @@ Every studio in this repo follows the same procedure:
 
 1. **Interrogate.** Restate the intent. Ask about what the English left
    unspecified: bounds, who may act, what happens on failure, what must
-   never happen. Do not invent answers to load-bearing questions.
+   never happen. Ask what the intent consumes that it does not produce
+   — hardware, artifacts, data, knowledge, environment, access, human
+   acts — and declare each prerequisite as data (Principle 15), with
+   unknowns marked missing rather than assumed present. Do not invent
+   answers to load-bearing questions.
 2. **Classify.** Is this a manifest change (values), a contract change
    (shape), a schema change (grammar), or a constitution amendment?
    Route it to the right surface; refuse to do a heavier change through
