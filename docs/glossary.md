@@ -36,5 +36,13 @@ One term, one meaning, everywhere in this repo.
   and affected guarantees.
 - **Fail-closed** — when the law does not clearly permit something, the
   engine refuses and leaves a receipt saying why.
+- **Prerequisite** — a declared input the intent consumes but does not
+  produce: hardware, artifacts, data, knowledge, environment, access,
+  human acts. Each names its provider, how its presence is verified,
+  what it blocks, and whether a substitute is allowed. Machine-first
+  data; humans read the preflight report. `sdk/prerequisites/`.
+- **Preflight** — verification of declared prerequisites before a phase
+  begins, fail-closed with a receipt: `python3 -m engine preflight`.
+  Proves declared inputs present; never proves completeness (Taped).
 - **Operator** — the human who signs. Agents may earn a scoped,
   auditable vote at the manifest level; never over the constitution.

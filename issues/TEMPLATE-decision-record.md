@@ -23,6 +23,15 @@ in the record — they are half the value.
 
 What we picked, what it costs, and who bears the cost.
 
+## Prerequisites
+
+What this intent consumes that it does not produce — hardware,
+artifacts (pinned by source and hash), data, knowledge, environment,
+access (by reference, never value), human acts. Who provides each,
+how its presence is verified, what it blocks, whether a substitute is
+allowed. Declared as data under `sdk/prerequisites/`; "none" is a
+claim that must be argued, not assumed (Principle 15).
+
 ## Consequences
 
 Which contracts, manifests, vectors, and consumers must follow. What

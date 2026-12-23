@@ -1,0 +1,60 @@
+{
+  "id": "template",
+  "version": "0.1.0",
+  "schema_version": "1.0.0",
+  "project": "template",
+  "prerequisites": [
+    {
+      "id": "example-device",
+      "category": "hardware",
+      "description": "Replace: the physical device, exact model/variant, in the operator's possession.",
+      "provider": "operator",
+      "verification": {
+        "kind": "attestation"
+      },
+      "blocks": "first device session",
+      "substitute": "none"
+    },
+    {
+      "id": "example-artifact",
+      "category": "artifact",
+      "description": "Replace: the exact image/binary/data file, pinned by source and hash. Never 'the latest'.",
+      "provider": "operator",
+      "verification": {
+        "kind": "file",
+        "target": "path/to/artifact",
+        "source": "https://example.invalid/artifact",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "blocks": "installation",
+      "substitute": "allowed-with-issue"
+    },
+    {
+      "id": "example-access",
+      "category": "access",
+      "description": "Replace: credential or permission required, by reference only, never by value (Principle 11).",
+      "provider": "operator",
+      "verification": {
+        "kind": "env",
+        "target": "EXAMPLE_TOKEN"
+      },
+      "blocks": "first authenticated call",
+      "substitute": "none"
+    },
+    {
+      "id": "example-human-act",
+      "category": "human-act",
+      "description": "Replace: an act only the operator may perform (flashing, signing, physical trial).",
+      "provider": "operator",
+      "verification": {
+        "kind": "attestation"
+      },
+      "blocks": "the phase that needs it",
+      "substitute": "none"
+    }
+  ],
+  "provenance": {
+    "authored_by": "template",
+    "issue": "issues/0002-prerequisites.md"
+  }
+}

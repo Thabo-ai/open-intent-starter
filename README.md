@@ -24,6 +24,8 @@ approve their own refund.
 | **Execution engine** | Society — the consequence of government | `engine/` — daily life actually behaving according to the law, fail-closed |
 | **Receipt** | The public record | Stamped JSON-lines evidence: what happened, under which contract and manifest versions |
 | **Agent harness** | Public utilities | `agent-dev/` — roads and water the constitution's owner must maintain, or nothing functions |
+| **Prerequisites** | The bill of materials | `sdk/prerequisites/*.prerequisites.json` — declared inputs the intent consumes but does not produce, each with provider, verification, and what it blocks (Principle 15) |
+| **Preflight** | The inspection before departure | `python3 -m engine preflight` — verifies declared prerequisites fail-closed, with a receipt; completeness stays Taped |
 
 The flow is one way down — constitution governs, policy intends, studio
 codifies, contract constrains, manifest configures, engine enforces —
