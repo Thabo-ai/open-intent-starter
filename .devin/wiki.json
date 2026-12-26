@@ -1,0 +1,28 @@
+{
+  "repo_notes": [
+    {
+      "content": "Open Intent is a methodology and culture for building software with AI agents from declared, governed intent. This repo is its vanilla starter/reference instantiation; refunds are only the worked example. Lead with the wider claim: communities organize around executable product contracts, implementers open or proprietary compete on realizing them accountably, users keep a credible exit because intent, conformance vectors, and receipts travel. It complements open source: open source shares code, Open Intent shares the governed intent code must obey.",
+      "author": "maintainers"
+    },
+    {
+      "content": "Status truth table is in README.md: reference engine/validation/preflight/receipts implemented (25 tests, bootstrap green); studios and classification are codified process enforced by operator and tests, not by the engine; templates are scaffolding; agent voting/congress is design vision only, operational rule is agent proposes, operator decides. Prerequisites completeness is Taped, never proven. Receipts are local stamped evidence, not a tamper-proof audit service.",
+      "author": "maintainers"
+    },
+    {
+      "content": "Canonical home is GitLab thabo-agent-dev/open-intent-starter, mirrored on GitHub Thabo-ai/open-intent-starter for code indexing; kept in sync. Proprietary implementations pin/vendor this SDK and prove compatibility against sdk/conformance vectors; this repo never points into private code.",
+      "author": "maintainers"
+    }
+  ],
+  "pages": [
+    {"title": "Overview", "purpose": "What Open Intent is beyond this starter: methodology and culture, executable product contracts, credible exit, relation to open source, smallest useful governance slice. Include status/evidence and limitations from README.md."},
+    {"title": "Governance Model and Constitution", "purpose": "Government mental model and sdk/CONSTITUTION.md principles, amendment process, operator authority, loosening vs tightening."},
+    {"title": "Policies, Contracts and Manifests", "purpose": "The ladder artifacts in sdk/: policies in English, schema-validated contracts, manifests as chosen values, templates vs worked refunds example."},
+    {"title": "Studios and Change Workflows", "purpose": "Contract and manifest studios, interrogate-classify-preview-confirm-gate-emit, knowing which room you are in, escalation at contract walls."},
+    {"title": "Prerequisites and Preflight", "purpose": "Principle 15 declared prerequisites, schema, fail-closed preflight with receipt, completeness explicitly Taped."},
+    {"title": "Reference Execution Engine", "purpose": "engine/ Python stdlib reference realization: validation, refund evaluation, preflight, CLI, receipts. Example, not the product."},
+    {"title": "Conformance and Agent Behavior Testing", "purpose": "sdk/conformance vectors, tests/, agent-behavior scenarios, bootstrap pipeline, what conformance does and does not prove."},
+    {"title": "Agent Harness and House Rules", "purpose": "agent-dev/ orientation, AGENTS.md read order and house rules for coding agents dropping into the repo, lessons."},
+    {"title": "Proprietary Implementations and Credible Exit", "purpose": "How private implementations pin/vendor the SDK and prove compatibility, contract as interface, receipts as proof, exit and reproduction as success."},
+    {"title": "Glossary", "purpose": "docs/glossary.md terms: constitution, policy, studio, contract, manifest, receipt, prerequisite, preflight, operator, loosening/tightening, fail-closed."}
+  ]
+}

@@ -11,6 +11,72 @@ The worked example is deliberately ordinary: **refunds**. Refunds under
 $50 are automatic; $50 and over needs a human to approve; nobody can
 approve their own refund.
 
+## What Open Intent is, beyond this starter
+
+Open Intent is a methodology and culture for building software with AI
+agents when the intent matters as much as the code. This repository is
+its **vanilla starter**: the smallest runnable instantiation, with refunds
+as the worked example. Other projects instantiate the same ladder with
+their own constitution, policies, contracts, and engine; this starter is
+the reference they are compared against, not their application code.
+
+The wider claim: communities can organize around **executable product
+contracts** — declared, versioned, testable intent — while implementers,
+open or proprietary, compete on realizing those contracts reliably and
+accountably. That gives users a credible exit: if an implementation
+disappoints, the intent, conformance vectors, and receipts travel, and a
+replacement can prove itself against the same tests. Independent
+reproduction from published intent is the model succeeding, not leaking.
+Open Intent complements open source rather than replacing it: open source
+shares code; Open Intent shares the governed intent the code must obey.
+
+Start with the smallest useful governance slice — a refusal gate and
+receipts — and grow the ladder only as the stakes demand. A constitution
+nobody enforces is decoration; a manifest value an engine refuses to
+exceed is law.
+
+## Status and evidence (2026-12-26)
+
+| Layer | State |
+|---|---|
+| Reference engine, validation, preflight, receipts | Implemented, Python standard library only; `./bootstrap.sh` green, 25 tests |
+| Constitution, studios, classification workflow | Implemented as codified agent skills and house rules; enforcement of process is by the operator and conformance tests, not by the engine |
+| Prerequisites (Principle 15) | Implemented: declared inputs, schema, fail-closed preflight with receipt; completeness of declarations is explicitly Taped, never proven |
+| Templates | Scaffolding with placeholders, not finished rules for another project |
+| Agent voting / agent congress | Design vision only; operational rule today is agent proposes, operator decides |
+| Real instantiations | The ladder has been instantiated outside this starter in domains as different as device firmware governance, community moderation tooling, and agent skill packs — each with its own constitution and contracts, generalized here without naming private work |
+
+Canonical homes: this starter is maintained on GitLab
+(`thabo-agent-dev/open-intent-starter`) and mirrored on GitHub
+(`Thabo-ai/open-intent-starter`) so code-indexing tools can read it. The
+two are kept in sync; neither points into private implementation code.
+
+## Limitations, stated plainly
+
+- A starter and reference realization, not a production engine for your
+  domain; your engine must still be built and must pass conformance.
+- Conformance proves compatibility with the vectors, not correctness
+  beyond what the vectors cover.
+- Preflight proves declared prerequisites present; undeclared assumptions
+  remain invisible. Completeness is convention, not guarantee.
+- Receipts are local, stamped evidence, not a tamper-proof public audit
+  service. Signing and anchoring receipts is a possible extension, not a
+  current claim.
+- Process governance (studios, classification, operator signing) is
+  enforced by culture, tests, and review — an agent with write access can
+  still misbehave, which is why loosening always requires the operator.
+
+```mermaid
+flowchart TD
+    C[Constitution: principles] --> P[Policy: intent in English]
+    P --> S[Studio: interrogate, classify, preview, confirm, gate]
+    S --> K[Contract: checkable rules]
+    K --> M[Manifest: chosen values]
+    M --> E[Engine: fail-closed enforcement]
+    E --> R[Receipts: stamped evidence]
+    R -.->|evidence back| P
+```
+
 ## The government mental model
 
 | Component | In government | Here |

@@ -7,7 +7,10 @@ inside that structure, not around it.
 
 ## Read order
 
-1. `README.md` — the intent and the government mental model.
+1. `README.md` — what Open Intent is beyond this starter, status and
+   evidence, limitations, and the government mental model. This repo is
+   the vanilla starter/reference instantiation; refunds are the worked
+   example, not the methodology.
 2. `sdk/CONSTITUTION.md` — the law in English; everything else
    derives legitimacy from it.
 3. `sdk/policies/` — bills in English: human intent, not yet binding.
